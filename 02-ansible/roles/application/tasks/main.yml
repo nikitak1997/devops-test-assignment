@@ -1,0 +1,19 @@
+---
+- name: Create application directory
+  ansible.builtin.file:
+    path: "{{ app_directory }}"
+    state: directory
+    mode: "0755"
+
+- name: Generate Docker Compose configuration
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ app_directory }}/docker-compose.yml"
+    mode: "0644"
+
+- name: Deploy application containers
+  community.docker.docker_compose_v2:
+    project_src: "{{ app_directory }}"
+    state: present
+    pull: missing
+    remove_orphans: true

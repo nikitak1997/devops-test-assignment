@@ -1,0 +1,15 @@
+---
+app_image: "nikitak1997/devops-app:1.0.0"
+app_author: "Nikita Kalachev"
+app_directory: /opt/devops-app
+app_container_port: 8080
+
+app_instances:
+  - name: app1
+    port: 8081
+  - name: app2
+    port: 8082
+  - name: app3
+    port: 8083
+
+nginx_listen_port: 80

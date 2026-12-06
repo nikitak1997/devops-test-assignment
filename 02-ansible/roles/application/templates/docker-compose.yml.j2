@@ -1,0 +1,12 @@
+services:
+{% for instance in app_instances %}
+  {{ instance.name }}:
+    image: "{{ app_image }}"
+    container_name: "{{ instance.name }}"
+    hostname: "{{ instance.name }}"
+    restart: unless-stopped
+    environment:
+      AUTHOR: "{{ app_author }}"
+    ports:
+      - "127.0.0.1:{{ instance.port }}:{{ app_container_port }}"
+{% endfor %}

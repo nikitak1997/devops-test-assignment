@@ -1,0 +1,10 @@
+---
+- name: Deploy DevOps application
+  hosts: app_servers
+  become: true
+  gather_facts: true
+
+  roles:
+    - docker
+    - application
+    - nginx
