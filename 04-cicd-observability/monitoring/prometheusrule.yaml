@@ -1,0 +1,44 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: devops-app-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: devops-app.rules
+      rules:
+        - alert: ApplicationTargetDown
+          expr: up{namespace="devops-test", service="devops-app"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Application target is down"
+            description: "Target {{ $labels.instance }} is unavailable for more than 2 minutes."
+
+        - alert: ApplicationTargetsMissing
+          expr: absent(up{namespace="devops-test", service="devops-app"})
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Application targets are missing"
+            description: "Prometheus cannot discover any application targets."
+
+        - alert: ApplicationReadinessFailed
+          expr: |
+            kube_deployment_status_replicas_ready{
+              namespace="devops-test",
+              deployment="devops-app"
+            }
+            <
+            kube_deployment_spec_replicas{
+              namespace="devops-test",
+              deployment="devops-app"
+            }
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Application replicas are not ready"
+            description: "The number of ready replicas is lower than desired."

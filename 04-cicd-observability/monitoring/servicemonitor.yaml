@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: devops-app
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - devops-test
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: devops-app
+      app.kubernetes.io/instance: devops-app
+
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
