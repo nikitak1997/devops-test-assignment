@@ -237,8 +237,8 @@ kubectl --context minikube label configmap devops-app-dashboard \
 
 ### Grafana — Four Golden Signals
 
-![Grafana Dashboard](скрин дашборда.png)
+![Grafana Dashboard](скрин%20дашборда.png)
 
 ### Успешный прогон CI/CD workflow
 
-![GitHub Actions](Успешное выполнение CICD workflow с автоматическим развёртыванием приложения в Kubernetes.png)
+![GitHub Actions](Успешное%20выполнение%20CICD%20workflow%20с%20автоматическим%20развёртыванием%20приложения%20в%20Kubernetes.png)
