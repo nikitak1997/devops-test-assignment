@@ -265,7 +265,48 @@ kubectl get deployment devops-app -n devops-test \
   -o jsonpath='{.spec.template.spec.containers[0].image}'
 ```
 
+## 11. Доступ к интерфейсам мониторинга
+
+Prometheus:
+
+```bash
+kubectl port-forward -n monitoring \
+  svc/monitoring-kube-prometheus-prometheus 9090:9090
+```
+
+Grafana:
+
+```bash
+kubectl port-forward -n monitoring \
+  svc/monitoring-grafana 3000:80
+```
+
+При работе с удалённой VM используется SSH-туннель:
+
+```bash
+ssh -N \
+  -L 3000:127.0.0.1:3000 \
+  -L 9090:127.0.0.1:9090 \
+  devops@VM_HOST
+```
+
+Интерфейсы доступны по адресам:
+
+- Grafana: http://localhost:3000
+- Prometheus: http://localhost:9090
+
 ## Результаты выполнения
+
+В ходе практической проверки подтверждены:
+
+- Успешная валидация Helm-чарта.
+- Сборка и публикация Docker-образа в Docker Hub.
+- Автоматическое развёртывание приложения в Minikube.
+- Обновление образа приложения с использованием SHA коммита.
+- Сбор метрик Prometheus со всех трёх реплик.
+- Отображение всех пяти панелей Grafana.
+- Срабатывание алерта ApplicationTargetsMissing
+  при остановке всех реплик приложения.
 
 ### Grafana — Four Golden Signals
 
