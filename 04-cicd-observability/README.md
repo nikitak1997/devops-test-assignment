@@ -231,7 +231,39 @@ kubectl --context minikube label configmap devops-app-dashboard \
 | Saturation | CPU usage / limit |
 | Saturation | Memory usage / limit |
 
-Отношение потребления CPU
+Отношение потребления CPU и памяти к установленным лимитам
+используется как косвенный показатель насыщения ресурсов приложения.
+
+Служебные запросы к эндпоинтам /health и /metrics исключены
+из графиков HTTP-трафика, задержек и ошибок.
+
+## 10. Локальная проверка
+
+Проверка Helm-чарта:
+
+```bash
+helm lint 03-kubernetes/helm/devops-app --strict
+
+helm template devops-app 03-kubernetes/helm/devops-app \
+  --namespace devops-test
+```
+
+Локальная сборка Docker-образа:
+
+```bash
+docker build -t devops-app:local ./01-application
+```
+
+Проверка состояния приложения после деплоя:
+
+```bash
+kubectl get pods -n devops-test
+
+kubectl rollout status deployment/devops-app -n devops-test
+
+kubectl get deployment devops-app -n devops-test \
+  -o jsonpath='{.spec.template.spec.containers[0].image}'
+```
 
 ## Результаты выполнения
 
