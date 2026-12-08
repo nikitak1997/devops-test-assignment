@@ -12,7 +12,7 @@
 - Deployment: 3 реплики приложения.
 - Service: ClusterIP.
 - ConfigMap: передача переменной AUTHOR.
-- Ingress: HTTP-доступ к приложению.
+- Ingress Controller: Traefik.
 - Readiness и Liveness probes: проверка эндпоинта /health.
 - Docker-образ: nikitak1997/devops-app:1.0.0.
 
@@ -100,7 +100,7 @@ minikube start --driver=docker --cpus=3 --memory=5120
 Установка Ingress Controller:
 
 ```bash
-minikube addons enable ingress
+minikube addons enable traefik
 ```
 
 Проверка состояния кластера:
@@ -112,7 +112,7 @@ kubectl get nodes
 
 kubectl get pods -A
 
-kubectl get pods -n ingress-nginx
+kubectl get pods -n kube-system -l app.kubernetes.io/name=traefik
 
 kubectl get ingressclass
 ```
