@@ -232,3 +232,13 @@ kubectl --context minikube label configmap devops-app-dashboard \
 | Saturation | Memory usage / limit |
 
 Отношение потребления CPU
+
+## Результаты выполнения
+
+### Grafana — Four Golden Signals
+
+![Grafana Dashboard](04-cicd-observability/скрин дашборда.png)
+
+### Успешный прогон CI/CD workflow
+
+![GitHub Actions](04-cicd-observability/Успешное выполнение CICD workflow с автоматическим развёртыванием приложения в Kubernetes.png)
