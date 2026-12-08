@@ -13,6 +13,7 @@
 - Service: ClusterIP.
 - ConfigMap: передача переменной AUTHOR.
 - Ingress Controller: Traefik.
+- Ingress: HTTP-доступ к приложению.
 - Readiness и Liveness probes: проверка эндпоинта /health.
 - Docker-образ: nikitak1997/devops-app:1.0.0.
 
